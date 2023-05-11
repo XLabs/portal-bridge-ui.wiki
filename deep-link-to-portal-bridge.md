@@ -1,48 +1,59 @@
-# Deep linking to portal bridge
+# Table of contents
 
-## Goal
+- [Deep link to portal bridge](#deep-link-to-portal-bridge)
+  - [Path URL](#path-url)
+  - [Query param URL](#query-param-url)
+  - [Where could I find the supported chains?](#where-could-i-find-the-supported-chains)
+  - [What about ids?](#what-about-ids)
+  - [What about asset pre-selection?](#what-about-asset-pre-selection)
 
-What if I want to share a link on social media or to a friend so her/he can start bridging between chains?
+## Deep link to portal bridge
 
-Well to do that I could use two mechanisms at the portal bridge that we are going to show you here:
+What if I want to share a link on social media or to a friend, and I want a pre-selection of **source-chain** and **target-chain**?
+
+To do that we support two ways to do it:
 
 ### Path URL
 
-We support an URL with the following format: www.portalbridge.com/**<source-chain>**/from/**<target-chain>** that will let you land to portal bridge with the **source-chain** and the **target-chain** pre-selected.
+You can use a URL with the following format `https://www.portalbridge.com/<target-chain>/from/<source-chain>`, this will re-write the request to a query param URL, see below.
 
-Examples: 
+Examples:
 
-- https://www.portalbridge.com/aptos/from/sui
-- https://www.portalbridge.com/near/from/bsc
-- https://www.portalbridge.com/ethereum/from/arbitrum
+- https://www.portalbridge.com/bsc/from/arbitrum
+- https://www.portalbridge.com/aptos/from/near
+- https://www.portalbridge.com/sui/from/ethereum
 
-this will redirect you to a query param based url (see below).
+### Query param URL
 
-### Query Params 
+You can use a URL with the following query params `https://www.portalbridge.com/#/transfer?sourceChain=<source-chain>&targetChain=<target-chain>`.
 
-On the other hand, we also support an URL with the following format: www.portalbridge.com/#/transfer?sourceChain=**<source-chain>**&targetChain=**<target-chain>** that will let you land to portal bridge with the **source-chain** and the **target-chain** pre-selected.
+Examples:
 
-- https://www.portalbridge.com/#transfer?sourceChain=sui&targetChain=aptos
-- https://www.portalbridge.com/#transfer?sourceChain=bsc&targetChain=near
-- https://www.portalbridge.com/#transfer?sourceChain=arbitrum&targetChain=ethereum
+- https://www.portalbridge.com/#/transfer?sourceChain=bsc&targetChain=arbitrum
+- https://www.portalbridge.com/#/transfer?sourceChain=near&targetChain=aptos
+- https://www.portalbridge.com/#/transfer?sourceChain=ethereum&targetChain=sui
 
-> Not supported (at this moment): asset or coin pre-selection
+### Where could I find the supported chains?
 
-## What chain names could you use?
+You could use any of the chain names listed [here](https://github.com/wormhole-foundation/wormhole/blob/main/sdk/js/src/utils/consts.ts#L1)
 
-All the chain names listed [here](https://github.com/wormhole-foundation/wormhole/blob/main/sdk/js/src/utils/consts.ts#L1)
+### What about ids? 
 
-## What about ids?
+Yes, you can also use ids from [here](https://github.com/wormhole-foundation/wormhole/blob/main/sdk/js/src/utils/consts.ts#L1).
 
-Also you could use the ids from the previous list to redirect replacing the name with the id.
+Examples:
 
-Example:
+- https://www.portalbridge.com/bsc/from/arbitrum
+- https://www.portalbridge.com/4/from/23
 
-- https://www.portalbridge.com/arbitrum/from/bsc
-- https://www.portalbridge.com/23/from/4
+- https://www.portalbridge.com/#/transfer?sourceChain=bsc&targetChain=arbitrum
+- https://www.portalbridge.com/#/transfer?sourceChain=4&targetChain=23
 
-- https://www.portalbridge.com/#transfer?sourceChain=bsc&targetChain=arbitrum
-- https://www.portalbridge.com/#transfer?sourceChain=4&targetChain=23
+where:
+- id 4 is for bsc, see https://github.com/wormhole-foundation/wormhole/blob/main/sdk/js/src/utils/consts.ts#L6
+- id 23 is for arbitrum, see https://github.com/wormhole-foundation/wormhole/blob/main/sdk/js/src/utils/consts.ts#L25
 
-where 4 is bsc id at https://github.com/wormhole-foundation/wormhole/blob/main/sdk/js/src/utils/consts.ts#L6
-and 23 is abritrum id at https://github.com/wormhole-foundation/wormhole/blob/main/sdk/js/src/utils/consts.ts#L25
+### What about asset pre-selection?
+
+Asset pre-selection is not yet supported.
+
