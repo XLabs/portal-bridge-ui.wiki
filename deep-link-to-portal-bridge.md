@@ -17,6 +17,8 @@ To do that we support two ways to do it:
 
 You can use a URL with the following format `https://www.portalbridge.com/<target-chain>/from/<source-chain>`, this will re-write the request to a query param URL, see below.
 
+> re-write is transparent
+
 Examples:
 
 - https://www.portalbridge.com/bsc/from/arbitrum
